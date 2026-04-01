@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Booking</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-top: 50px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        button {
+            background: orange;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🎬 Movie Booking</h1>
+
+<form action="/book" method="post">
+
+<select name="movie">
+{% for i in range(movies|length) %}
+<option value="{{ i }}">
+{{ movies[i].name }} (Seats: {{ movies[i].seats }})
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<input type="number" name="tickets" placeholder="Enter tickets" required>
+
+<br><br>
+
+<button type="submit">Book Ticket</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
